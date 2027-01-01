@@ -1,0 +1,22 @@
+apiVersion: asset.sap/v1
+kind: Asset
+
+metadata:
+  name: closing-escalation-extension
+  description: Agent extension for the SAP Financial Closing Assistant that adds Stonebridge Equipment Group company-specific closing escalation rules. Identifies critical posting errors above €100,000, tasks with fewer than 4 hours to deadline, and overdue tasks blocking downstream dependencies. Strictly read-only and advisory.
+  version: 1.0.0
+
+type: agent-extension
+
+sourceRoot: "."
+
+provides:
+  extensions:
+    - descriptorFile: extension.yaml
+      name: closing-escalation-extension
+
+requires:
+  - name: financial-closing-assistant
+    kind: agent
+    version: "1.0.0"
+    ordId: sap.agtcloass:agent:financial-closing-assistant:v1
